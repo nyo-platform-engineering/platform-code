@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aat-tester-mock-admin-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nyo-platform-engineering/platform-code.git
+    targetRevision: main
+    path: code/infrastructure/charts/tester-mock-admin
+    helm:
+      releaseName: tester-mock-admin
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sistem-informasi-kebencanaan-bnpb
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

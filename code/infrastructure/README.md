@@ -84,8 +84,11 @@ exam yang dipin ke digest. Pada VM Ubuntu, agent memerlukan `iptables` serta
 mount read-only `/etc/alternatives`, `/usr`, `/lib`, dan `/lib64` agar symlink
 absolut dan dependensi executable host tersedia. Provisioning VM memasang
 paket `iptables`; `ClusterFirstWithHostNet` menjaga resolusi DNS Service pada
-agent yang memakai jaringan host. Service PVMBG diberi label `role=mock`
-untuk discovery endpoint admin schema dan outage oleh tester.
+agent yang memakai jaringan host. Service interceptor `tester-mock-admin`
+memakai label `role=mock` untuk discovery endpoint admin schema dan outage.
+Interceptor menambahkan token PVMBG dari Secret serta menerjemahkan payload
+versi schema tester tanpa mengubah kode atau autentikasi PVMBG. Akses dibatasi
+ke IP node tester; lihat [konfigurasi interceptor](charts/tester-mock-admin/README.md).
 
 Jalankan exam dari pod tester pada control plane agar koneksi exec tidak
 bergantung pada kubelet worker yang sedang dipartisi:
