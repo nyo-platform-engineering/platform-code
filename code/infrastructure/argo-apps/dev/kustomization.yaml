@@ -4,6 +4,7 @@ resources:
 - aat/dependencies/app.yaml
 - aat/bmkg/app.yaml
 - aat/pvmbg/app.yaml
+- aat/tester-mock-admin/app.yaml
 - aat/auth/app.yaml
 - aat/aggregator/app.yaml
 - aat/client/app.yaml
