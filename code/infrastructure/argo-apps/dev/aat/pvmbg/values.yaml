@@ -1,5 +1,7 @@
 # Runtime AAT lokal; batas memori mengikuti Lampiran B M2.
 fullnameOverride: pvmbg
+labels:
+  role: mock
 replicaCount: 1
 containerPorts:
 - name: http

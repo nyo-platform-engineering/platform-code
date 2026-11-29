@@ -83,7 +83,7 @@ tasks:
     desc: Restore mock polling URLs and Argo settings from a saved freeze journal
     cmds: [python3 scripts/tester/freeze-polling.py resume]
   tester:install:
-    desc: Install the exact official Tester Agent manifest from the PDF
+    desc: Install Tester Agent with the image digest supplied with the exam key
     cmds: [bash scripts/tester/main.sh install]
   tester:list:
     desc: List available Tester Agent scenarios

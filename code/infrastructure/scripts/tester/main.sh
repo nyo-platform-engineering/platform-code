@@ -5,7 +5,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../up/common.sh"
 # Keep the three official Tester Agent operations together.
 case "${1:-}" in
   install)
-    kube apply -f https://raw.githubusercontent.com/susTuna/if4031-tester-agent/ebb55261711123a9a211739ffbf140a275caa6da/manifest.yaml
+    kube apply -f "$root/scripts/tester/manifest.yaml"
     ;;
   list)
     kube exec -n tester-agent daemonset/tester-agent -- /app list

@@ -3,7 +3,7 @@ set -euo pipefail
 role="$1"; node_name="$2"; node_ip="$3"; server_ip="$4"; version="$5"
 [[ "$role" == server || "$role" == agent ]] || exit 2
 apt-get update -qq
-apt-get install -y -qq curl ca-certificates
+apt-get install -y -qq curl ca-certificates iptables
 install -d -m 700 /etc/rancher/k3s
 umask 077
 token="$(cat /tmp/aat-k3s-token)"

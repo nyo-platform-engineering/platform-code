@@ -77,6 +77,30 @@ Taskfile memanggil entry point `main.sh` pada folder masing-masing:
 | `down` (alias `vm:down`, `vm:halt`) | `scripts/vm/main.sh halt` |
 | `destroy` (alias `vm:destroy`) | `scripts/vm/main.sh destroy` |
 
+### Tester Agent
+
+`task tester:install` menerapkan `scripts/tester/manifest.yaml`, dengan image
+exam yang dipin ke digest. Pada VM Ubuntu, agent memerlukan `iptables` serta
+mount read-only `/etc/alternatives`, `/usr`, `/lib`, dan `/lib64` agar symlink
+absolut dan dependensi executable host tersedia. Provisioning VM memasang
+paket `iptables`; `ClusterFirstWithHostNet` menjaga resolusi DNS Service pada
+agent yang memakai jaringan host. Service PVMBG diberi label `role=mock`
+untuk discovery endpoint admin schema dan outage oleh tester.
+
+Jalankan exam dari pod tester pada control plane agar koneksi exec tidak
+bergantung pada kubelet worker yang sedang dipartisi:
+
+```bash
+tester_pod=$(kubectl -n tester-agent get pods -l app=tester-agent \
+  --field-selector spec.nodeName=aat-control -o jsonpath='{.items[0].metadata.name}')
+kubectl -n tester-agent exec "$tester_pod" -- /app run exam p2
+```
+
+Partisi p2 berlangsung 83 detik; worker dapat menjadi NotReady selama langkah
+ini. Periksa log agent setelah koneksi pulih untuk memastikan langkah selesai
+dan pemulihan bersih. Agent yang restart dapat mengambil kembali run tersimpan;
+hindari install atau rollout agent saat run exam masih aktif.
+
 Startup dikoordinasikan oleh `scripts/up/main.sh`, dengan langkah terpisah di
 `scripts/up/`:
 
