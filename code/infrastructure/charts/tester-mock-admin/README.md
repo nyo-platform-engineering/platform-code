@@ -7,7 +7,9 @@ This infrastructure adapter bridges those contracts without changing PVMBG.
 Only the interceptor Service carries `role=mock`. It forwards POST requests to
 `/admin/schema-version` and `/admin/outage`, injecting `PVMBG_TOKEN` from the
 existing `aat-runtime` Secret. Version 1 becomes `{"enabled":false}` and version
-2 becomes `{"enabled":true}`. Other versions and mixed forms are rejected.
+2 becomes `{"enabled":true}`. The exam's version 3 becomes
+`{"mode":"rename_field"}`, exercising PVMBG's existing breaking-schema mode.
+Other versions and mixed forms are rejected.
 Existing `enabled`/`mode` payloads pass through. Data routes are never proxied.
 
 Only direct TCP peers in `allowedNodeIPs` may use admin routes. The official

@@ -12,8 +12,10 @@ def translate(path, body):
     if not isinstance(body, dict):
         raise ValueError("JSON object required")
     if path == "/admin/schema-version" and "version" in body:
-        if set(body) != {"version"} or type(body["version"]) is not int or body["version"] not in (1, 2):
-            raise ValueError("version must be 1 or 2 without other fields")
+        if set(body) != {"version"} or type(body["version"]) is not int or body["version"] not in (1, 2, 3):
+            raise ValueError("version must be 1, 2, or 3 without other fields")
+        if body["version"] == 3:
+            return {"mode": "rename_field"}
         return {"enabled": body["version"] == 2}
     if path == "/admin/outage":
         if set(body) != {"enabled"} or type(body["enabled"]) is not bool:
