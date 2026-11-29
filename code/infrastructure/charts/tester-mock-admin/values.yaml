@@ -3,8 +3,17 @@ upstreamHost: pvmbg
 upstreamPort: 8082
 tokenSecretName: aat-runtime
 tokenSecretKey: PVMBG_TOKEN
-# Host-networked testers use node IPs. Forwarded headers are never trusted.
+# Host-networked calls to ClusterIP Services can be masqueraded to the node's
+# Flannel address (pod CIDR base) or local CNI gateway (base + 1).
+# List only exact node interface addresses, never whole pod subnets.
+# Forwarded headers are never trusted.
 allowedNodeIPs:
   - 192.168.56.10
   - 192.168.56.11
   - 192.168.56.12
+  - 10.42.0.0
+  - 10.42.0.1
+  - 10.42.2.0
+  - 10.42.2.1
+  - 10.42.3.0
+  - 10.42.3.1

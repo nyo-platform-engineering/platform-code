@@ -16,6 +16,15 @@ process at those node IPs, rather than authenticating an individual tester pod.
 Update the explicit IP list for a different VM network. The interceptor Service
 is ClusterIP only; no public route is created. PVMBG authentication is unchanged.
 
+K3s may masquerade host-networked ClusterIP traffic to node overlay addresses.
+The lab allowlist therefore also contains the Flannel interface (pod CIDR base)
+and CNI gateway (base + 1) for each node's current pod CIDR: `10.42.0.0/24`,
+`10.42.2.0/24`, and `10.42.3.0/24`. These are six individual interface addresses,
+not permission for the entire pod networks. Recheck `kubectl get nodes -o
+custom-columns=NAME:.metadata.name,PODCIDR:.spec.podCIDR` and node interfaces if
+nodes are recreated. With the interceptor on worker-2, live requests from the
+three testers arrived as `10.42.0.0`, `10.42.2.0`, and `10.42.3.1`.
+
 Argo CD installs the chart through `aat-tester-mock-admin-dev`. After merging,
 sync `dev-apps`, `aat-pvmbg-dev`, and `aat-tester-mock-admin-dev`; ensure that
 `kubectl get svc -n sistem-informasi-kebencanaan-bnpb -l role=mock` returns only
