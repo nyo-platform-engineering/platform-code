@@ -55,11 +55,11 @@ class InterceptorTests(unittest.TestCase):
         return response.status
 
     def test_schema_translation_and_injected_credentials(self):
-        for version, enabled in [(2, True), (1, False)]:
+        for version, expected in [(2, {'enabled': True}), (3, {'mode': 'rename_field'}), (1, {'enabled': False})]:
             self.assertEqual(self.request('/admin/schema-version', {'version': version}), 200)
             path, headers, body = self.requests[-1]
             self.assertEqual(path, '/admin/schema-version')
-            self.assertEqual(body, {'enabled': enabled})
+            self.assertEqual(body, expected)
             self.assertEqual(headers['Authorization'], 'Bearer test-secret')
 
     def test_existing_admin_payloads_and_outage(self):
@@ -85,7 +85,7 @@ class InterceptorTests(unittest.TestCase):
         self.assertEqual(self.requests, [])
 
     def test_invalid_schema_payloads_are_rejected_before_upstream(self):
-        for body in [{}, [], {'version': 3}, {'version': True}, {'version': '2'},
+        for body in [{}, [], {'version': 0}, {'version': 4}, {'version': True}, {'version': '2'},
                      {'version': 2, 'enabled': True}, {'enabled': 'true'}]:
             self.assertEqual(self.request('/admin/schema-version', body), 400)
         self.assertEqual(self.requests, [])
