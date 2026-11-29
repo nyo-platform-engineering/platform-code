@@ -56,6 +56,16 @@ autoscaling:
   targetCPUUtilizationPercentage: 60
 podLabels:
   role: consumer
+# Keep consumers on the worker pool so node-local tester disruptions reach them.
+# Either worker remains eligible when the other is unavailable.
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values: [aat-worker-1, aat-worker-2]
 config:
   NATS_URL: nats://nats:4222
   PORT: '8086'
